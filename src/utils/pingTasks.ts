@@ -65,6 +65,22 @@ export function normalizeHomepageMultiPingTaskIds(value: unknown): number[] {
   return normalized;
 }
 
+/** 逐节点指定首页多线路列表：`{ [serverUuid]: [taskId, ...] }`。 */
+export type HomepageNodePingTaskIds = Record<string, number[]>;
+
+export function normalizeHomepageNodePingTaskIds(value: unknown): HomepageNodePingTaskIds {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const normalized: HomepageNodePingTaskIds = {};
+  for (const [nodeId, raw] of Object.entries(value)) {
+    const id = typeof nodeId === "string" ? nodeId.trim() : "";
+    if (!id || id.length > 128) continue;
+    const taskIds = normalizeHomepageMultiPingTaskIds(raw);
+    if (taskIds.length === 0) continue;
+    normalized[id] = taskIds;
+  }
+  return normalized;
+}
+
 /**
  * 把多线路的第 `slot` 条换成 `taskId`。选的线路已经在别的槽位时**两条互换**，不会选出两条一样的线路
  * —— 和首页卡片上点线路名换线路同一个口径（见 pingLineOverrides 的 `switchPingLine`）。

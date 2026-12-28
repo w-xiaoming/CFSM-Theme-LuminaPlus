@@ -486,6 +486,8 @@ export interface ThemeSettings {
   homepageDefaultPingTaskId?: number;
   enableHomepageMultiPing?: boolean;
   homepageMultiPingTaskIds?: number[];
+  /** 逐节点覆盖首页显示的线路列表（`{ uuid: [taskId...] }`）；未列出的节点沿用 `homepageMultiPingTaskIds`。 */
+  homepageNodePingTaskIds?: Record<string, number[]>;
   /** 站长在卡片上换好、「保存到后端」写上来的逐节点换线：`{ uuid: { 行号: 线路 id } }`。 */
   homepagePingLineOverrides?: Record<string, Record<string, number>>;
   fakePingForUnbound?: boolean;

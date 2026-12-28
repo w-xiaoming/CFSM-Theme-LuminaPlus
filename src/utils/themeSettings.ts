@@ -27,7 +27,9 @@ import {
   DEFAULT_HOMEPAGE_PING_TASK_ID,
   resolveDefaultHomepagePingTaskId,
   normalizeHomepageMultiPingTaskIds,
+  normalizeHomepageNodePingTaskIds,
   normalizeHomepagePingTaskBindings,
+  type HomepageNodePingTaskIds,
   type HomepagePingTaskBindings,
 } from "@/utils/pingTasks";
 import {
@@ -52,6 +54,7 @@ export interface ResolvedThemeSettings {
   homepageDefaultPingTaskId: number;
   enableHomepageMultiPing: boolean;
   homepageMultiPingTaskIds: number[];
+  homepageNodePingTaskIds: HomepageNodePingTaskIds;
   homepagePingLineOverrides: PingLineOverridesByNode;
   showHomeOverview: boolean;
   /** 顶部总览里的「资产概览」卡（把每月花多少钱亮给所有访客，单独给个开关）。 */
@@ -104,6 +107,7 @@ export const DEFAULT_THEME_SETTINGS: ResolvedThemeSettings = {
   homepageDefaultPingTaskId: DEFAULT_HOMEPAGE_PING_TASK_ID,
   enableHomepageMultiPing: true,
   homepageMultiPingTaskIds: [...DEFAULT_HOMEPAGE_MULTI_PING_TASK_IDS],
+  homepageNodePingTaskIds: {},
   homepagePingLineOverrides: EMPTY_PING_LINE_OVERRIDES_BY_NODE,
   showHomeOverview: true,
   showAssetOverview: true,
@@ -263,6 +267,7 @@ export function normalizeThemeSettings(
     // 至少一条时启用（见 isHomepageMultiPingConfigured）。
     enableHomepageMultiPing: enabledUnlessFalse(settings?.enableHomepageMultiPing),
     homepageMultiPingTaskIds,
+    homepageNodePingTaskIds: normalizeHomepageNodePingTaskIds(settings?.homepageNodePingTaskIds),
     // 站长在卡片上点线路名换好、「保存到后端」写上来的逐节点换线（行号 → 线路 id）。线路 id 这里只校验
     // 是正整数（util 层不认线路表）；本机那份在 pingLineOverrideStore 里另按线路表筛。
     homepagePingLineOverrides: normalizePingLineOverridesByNode(settings?.homepagePingLineOverrides),

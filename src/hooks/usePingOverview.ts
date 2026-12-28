@@ -390,16 +390,18 @@ export function useAllPingLineOverrides(): PingLineOverridesByNode {
  * 条数仍由站点设置决定，只能换、不能加减。
  */
 export function useNodeMultiPingTaskIds(uuid: string): readonly number[] {
-  const { homepageMultiPingTaskIds, homepagePingLineOverrides } = useThemeSettings();
+  const { homepageMultiPingTaskIds, homepageNodePingTaskIds, homepagePingLineOverrides } =
+    useThemeSettings();
   const siteOverrides = nodePingLineOverrides(homepagePingLineOverrides, uuid);
   const localOverrides = useNodePingLineOverrides(uuid);
+  const baseTaskIds = homepageNodePingTaskIds[uuid] ?? homepageMultiPingTaskIds;
   return useMemo(
     () =>
       resolveNodePingLineTaskIds(
-        resolveNodePingLineTaskIds(homepageMultiPingTaskIds, siteOverrides),
+        resolveNodePingLineTaskIds(baseTaskIds, siteOverrides),
         localOverrides,
       ),
-    [homepageMultiPingTaskIds, localOverrides, siteOverrides],
+    [baseTaskIds, localOverrides, siteOverrides],
   );
 }
 
